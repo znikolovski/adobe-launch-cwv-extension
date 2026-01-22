@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Core Web Vitals Checker Configuration</title>
+    <link rel="stylesheet" href="//assets.adobedtm.com/activation/reactor/extensionbridge/extensionbridge.min.css">
+    <script src="//assets.adobedtm.com/activation/reactor/extensionbridge/extensionbridge.min.js"></script>
+    <style>
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .description {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="field">
+        <label for="apiKey">Google PageSpeed Insights API Key</label>
+        <input type="text" id="apiKey" placeholder="Enter your API Key">
+        <div class="description">
+            Your Google Cloud Project API Key with PageSpeed Insights API enabled.
+            <br><strong>Warning:</strong> This key will be visible in the client-side library. Restrict it by HTTP
+            Referer in the Google Cloud Console.
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="liveUrl">Live Site URL (Baseline)</label>
+        <input type="text" id="liveUrl" placeholder="https://example.com">
+        <div class="description">
+            The baseline URL to compare against (e.g. your production site).
+        </div>
+    </div>
+
+    <div class="field">
+        <label for="testUrl">Test Site URL</label>
+        <input type="text" id="testUrl" placeholder="https://example.com">
+        <div class="description">
+            The public URL to run PageSpeed Insights against.
+        </div>
+    </div>
+
+    <script>
+        window.extensionBridge.register({
+            init: function (info) {
+                if (info.settings) {
+                    document.getElementById('apiKey').value = info.settings.apiKey || '';
+                    document.getElementById('liveUrl').value = info.settings.liveUrl || '';
+                    document.getElementById('testUrl').value = info.settings.testUrl || '';
+                }
+            },
+            getSettings: function () {
+                var apiKey = document.getElementById('apiKey').value;
+                var liveUrl = document.getElementById('liveUrl').value;
+                var testUrl = document.getElementById('testUrl').value;
+                return {
+                    apiKey: apiKey,
+                    liveUrl: liveUrl,
+                    testUrl: testUrl
+                };
+            },
+            validate: function () {
+                var apiKey = document.getElementById('apiKey').value;
+                var liveUrl = document.getElementById('liveUrl').value;
+                var testUrl = document.getElementById('testUrl').value;
+                if (!apiKey || !testUrl || !liveUrl) {
+                    return false; // Invalid
+                }
+                return true;
+            }
+        });
+    </script>
+</body>
+
+</html>

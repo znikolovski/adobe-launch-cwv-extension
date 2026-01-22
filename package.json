@@ -1,0 +1,17 @@
+{
+  "name": "adobe-launch-cwv-extension",
+  "version": "1.0.1",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sandbox": "reactor-sandbox",
+    "package": "reactor-packager"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@adobe/reactor-sandbox": "^12.5.1"
+  }
+}

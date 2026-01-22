@@ -1,0 +1,51 @@
+{
+    "name": "adobe-launch-cwv-extension",
+    "displayName": "Core Web Vitals Checker",
+    "platform": "web",
+    "version": "1.0.10",
+    "author": {
+        "name": "Zoran Nikolovski"
+    },
+    "description": "Connects to Google PageSpeed Insights to measure CWV impact.",
+    "viewBasePath": "src/view/",
+    "configuration": {
+        "viewPath": "configuration.html",
+        "schema": {
+            "$schema": "http://json-schema.org/draft-04/schema#",
+            "type": "object",
+            "properties": {
+                "apiKey": {
+                    "type": "string"
+                },
+                "testUrl": {
+                    "type": "string",
+                    "format": "uri"
+                },
+                "liveUrl": {
+                    "type": "string",
+                    "format": "uri"
+                }
+            }
+        }
+    },
+    "actions": [
+        {
+            "name": "check-cwv",
+            "displayName": "Check Core Web Vitals",
+            "libPath": "src/lib/actions/check-cwv.js",
+            "schema": {
+                "$schema": "http://json-schema.org/draft-04/schema#",
+                "type": "object",
+                "properties": {
+                    "apiKey": {
+                        "type": "string"
+                    },
+                    "testUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                }
+            }
+        }
+    ]
+}
